@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Найдите танцевальное занятие по душе, выберите темп и забронируйте места в студии движения РИТМ."
+    />
+    <meta name="theme-color" content="#f7f4ef" />
+    <title>РИТМ — танцевальное пространство</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="РИТМ — на главную">
+          <span class="brand__symbol" aria-hidden="true">Р</span>
+          <span class="brand__name">РИТМ<span>.</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <a class="site-nav__link" href="#catalog">Занятия</a>
+          <a class="site-nav__link" href="#booking">Бронирование</a>
+          <a class="site-nav__link" href="#my-bookings">Мои заявки</a>
+        </nav>
+        <a class="site-header__cta" href="#catalog">Выбрать занятие <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__content">
+            <p class="eyebrow"><span class="eyebrow__dot"></span> Пространство движения и музыки</p>
+            <h1 class="hero__title" id="hero-title">Найди свой<br /><span>ритм.</span></h1>
+            <p class="hero__description">
+              Танец начинается не с идеального движения, а с желания попробовать. Выбирай
+              направление, чувствуй музыку и двигайся в своём темпе.
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#catalog">Смотреть занятия <span aria-hidden="true">↗</span></a>
+              <p class="hero__note">Первое движение — за тобой</p>
+            </div>
+            <div class="hero__stats" aria-label="О студии">
+              <div class="hero__stat">
+                <strong>12</strong>
+                <span>форматов занятий</span>
+              </div>
+              <div class="hero__stat">
+                <strong>03</strong>
+                <span>танцевальных направления</span>
+              </div>
+              <div class="hero__stat">
+                <strong>∞</strong>
+                <span>способов двигаться</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero__visual">
+            <div class="hero__visual-orbit hero__visual-orbit--one"></div>
+            <div class="hero__visual-orbit hero__visual-orbit--two"></div>
+            <img
+              class="hero__image"
+              src="/dance-illustration.svg"
+              alt="Абстрактная иллюстрация танцующей фигуры в движении"
+              width="560"
+              height="560"
+            />
+            <span class="hero__visual-caption">MOVE · FEEL · REPEAT</span>
+          </div>
+          <a class="hero__scroll" href="#catalog" aria-label="Перейти к каталогу занятий">
+            <span aria-hidden="true">↓</span>
+          </a>
+        </section>
+
+        <section class="catalog section" id="catalog" aria-labelledby="catalog-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Выбери своё направление</p>
+              <h2 class="section-heading__title" id="catalog-title">Занятия <span>в студии</span></h2>
+            </div>
+            <p class="section-heading__description">
+              От первых шагов до свободной импровизации — найди занятие, которое совпадает с
+              твоим настроением.
+            </p>
+          </div>
+
+          <div class="catalog-feedback storage-feedback" id="storage-feedback" role="status" aria-live="polite" hidden></div>
+
+          <div class="catalog-toolbar">
+            <div class="catalog-toolbar__search">
+              <label class="field-label" for="item-search">Поиск по названию</label>
+              <div class="search-field">
+                <span class="search-field__icon" aria-hidden="true">⌕</span>
+                <input
+                  class="search-field__input"
+                  id="item-search"
+                  name="search"
+                  type="search"
+                  placeholder="Например, бачата"
+                  autocomplete="off"
+                  data-testid="item-search"
+                />
+              </div>
+            </div>
+            <div class="catalog-toolbar__category">
+              <label class="field-label" for="category-filter">Направление</label>
+              <select class="select-field" id="category-filter" name="category" data-testid="category-filter">
+                <option value="all">Все направления</option>
+                <option value="solo">Сольные</option>
+                <option value="partner">Парные</option>
+                <option value="improvisation">Импровизация</option>
+              </select>
+            </div>
+            <p class="catalog-toolbar__count" id="items-count" aria-live="polite">Загружаем занятия…</p>
+          </div>
+
+          <div class="catalog-feedback" id="catalog-feedback" role="status" aria-live="polite" hidden></div>
+          <div class="catalog-error" id="catalog-error" role="alert" hidden>
+            <p id="catalog-error-text">Не удалось загрузить занятия.</p>
+            <button class="text-button" id="retry-load" type="button">Попробовать ещё раз</button>
+          </div>
+
+          <div class="item-grid" id="item-grid" role="list" aria-label="Каталог танцевальных занятий"></div>
+
+          <div class="catalog-empty" id="catalog-empty" hidden>
+            <span class="catalog-empty__icon" aria-hidden="true">✳</span>
+            <h3 class="catalog-empty__title">Ничего не нашлось</h3>
+            <p class="catalog-empty__description">Попробуй изменить запрос или выбрать другое направление.</p>
+            <button class="button button--outline" id="reset-filters" type="button">Сбросить фильтры</button>
+          </div>
+        </section>
+
+        <section class="selection section" id="details" aria-labelledby="details-title">
+          <div class="section-heading section-heading--compact">
+            <div>
+              <p class="eyebrow">Следующий шаг</p>
+              <h2 class="section-heading__title" id="details-title">Твоё <span>занятие</span></h2>
+            </div>
+            <p class="section-heading__description">Подробнее о выбранном формате и свободных местах.</p>
+          </div>
+          <div class="selection-panel" id="details-content" aria-live="polite">
+            <div class="selection-panel__empty">
+              <span class="selection-panel__mark" aria-hidden="true">✳</span>
+              <div>
+                <h3>Пока ничего не выбрано</h3>
+                <p>Нажми «Выбрать занятие» на карточке, чтобы увидеть подробности здесь.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="booking section" id="booking" aria-labelledby="booking-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Твоё место в зале</p>
+              <h2 class="section-heading__title" id="booking-title">Оформи <span>бронь</span></h2>
+            </div>
+            <p class="section-heading__description">
+              Выбери занятие в каталоге, укажи количество мест и оставь контакт, чтобы заявка
+              появилась в общем списке студии.
+            </p>
+          </div>
+
+          <div class="booking-layout">
+            <form class="booking-form" id="booking-form" novalidate>
+              <div class="booking-form__heading">
+                <span class="booking-form__step">01 / ЗАЯВКА</span>
+                <h3 class="booking-form__title">Данные участника</h3>
+                <p class="booking-form__description">Поля со звёздочкой обязательны для заполнения.</p>
+              </div>
+
+              <div class="booking-selected" aria-live="polite">
+                <span class="booking-selected__label">Выбранное занятие</span>
+                <p class="booking-selected__value" id="booking-selected-item">
+                  Сначала выбери занятие в каталоге.
+                </p>
+                <input id="booking-item-id" name="itemId" type="hidden" value="" />
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="booking-name">Имя и фамилия *</label>
+                <input
+                  class="form-control"
+                  id="booking-name"
+                  name="name"
+                  type="text"
+                  minlength="2"
+                  maxlength="60"
+                  autocomplete="name"
+                  placeholder="Например, Анна Смирнова"
+                  aria-describedby="booking-name-error"
+                  required
+                />
+                <p class="field-error" id="booking-name-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="booking-email">Электронная почта *</label>
+                <input
+                  class="form-control"
+                  id="booking-email"
+                  name="email"
+                  type="email"
+                  maxlength="120"
+                  autocomplete="email"
+                  placeholder="name@example.com"
+                  aria-describedby="booking-email-error"
+                  required
+                />
+                <p class="field-error" id="booking-email-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="booking-quantity">Количество мест *</label>
+                <input
+                  class="form-control"
+                  id="booking-quantity"
+                  name="quantity"
+                  type="number"
+                  min="1"
+                  max="5"
+                  step="1"
+                  value="1"
+                  aria-describedby="booking-quantity-hint booking-quantity-error"
+                  required
+                />
+                <span class="form-hint" id="booking-quantity-hint">Можно забронировать от 1 до 5 мест.</span>
+                <p class="field-error" id="booking-quantity-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="booking-comment">Комментарий <span>(необязательно)</span></label>
+                <textarea
+                  class="form-control form-control--textarea"
+                  id="booking-comment"
+                  name="comment"
+                  maxlength="200"
+                  rows="3"
+                  placeholder="Например, это моё первое занятие"
+                  aria-describedby="booking-comment-error"
+                ></textarea>
+                <p class="field-error" id="booking-comment-error" hidden></p>
+              </div>
+
+              <div class="booking-form__feedback" id="booking-form-feedback" role="status" aria-live="polite" hidden></div>
+              <div class="booking-form__actions">
+                <button class="button button--primary" id="booking-submit" type="submit" data-testid="booking-submit">
+                  Отправить заявку <span aria-hidden="true">↗</span>
+                </button>
+                <button class="text-button booking-form__clear" id="booking-clear" type="button">
+                  Очистить форму
+                </button>
+              </div>
+            </form>
+
+            <aside class="booking-aside" aria-label="Информация о бронировании">
+              <div class="booking-aside__mark" aria-hidden="true">Р.</div>
+              <span class="booking-aside__eyebrow">ТАНЦЕВАЛЬНОЕ ПРОСТРАНСТВО</span>
+              <h3 class="booking-aside__title">Двигайся<br /><em>в своём ритме.</em></h3>
+              <p class="booking-aside__text">
+                Каждая заявка резервирует выбранное количество мест. Остаток проверяется сервером
+                в момент отправки, поэтому наличие мест всегда актуально.
+              </p>
+              <div class="booking-aside__rule"></div>
+              <p class="booking-aside__note"><span aria-hidden="true">✳</span> Отменить активную заявку можно в любое время из списка ниже.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="my-bookings section" id="my-bookings" aria-labelledby="my-bookings-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">История движения</p>
+              <h2 class="section-heading__title" id="my-bookings-title">Все <span>заявки</span></h2>
+            </div>
+            <div class="bookings-heading__actions">
+              <p class="section-heading__description">
+                Общий список бронирований студии. Отменённые заявки остаются здесь в истории.
+              </p>
+              <button class="button button--outline bookings-refresh" id="refresh-data" type="button">
+                Обновить данные
+              </button>
+            </div>
+          </div>
+          <div class="bookings-feedback" id="bookings-feedback" role="status" aria-live="polite" hidden></div>
+          <div class="bookings-error" id="bookings-error" role="alert" hidden>
+            <p id="bookings-error-text">Не удалось загрузить заявки.</p>
+            <button class="text-button" id="retry-bookings" type="button">Попробовать ещё раз</button>
+          </div>
+          <div class="booking-list" id="booking-list" aria-live="polite" aria-busy="false">
+            <div class="booking-list__empty">
+              <span aria-hidden="true">✳</span>
+              <p>Пока нет заявок. Стань первым, кто забронирует место!</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a class="brand brand--footer" href="#top">
+          <span class="brand__symbol" aria-hidden="true">Р</span>
+          <span class="brand__name">РИТМ<span>.</span></span>
+        </a>
+        <p class="site-footer__note">Учебный проект · Танцевальное пространство</p>
+        <a class="site-footer__top" href="#top">Наверх ↑</a>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" fill="none">
+  <defs>
+    <linearGradient id="disc" x1="76" x2="493" y1="70" y2="499" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9A58B" />
+      <stop offset="1" stop-color="#D7B5D9" />
+    </linearGradient>
+    <linearGradient id="figure" x1="212" x2="376" y1="111" y2="454" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3E2948" />
+      <stop offset="1" stop-color="#171B2C" />
+    </linearGradient>
+  </defs>
+  <circle cx="280" cy="280" r="225" fill="url(#disc)" />
+  <circle cx="280" cy="280" r="193" stroke="#F9EDE5" stroke-opacity=".7" stroke-width="1.5" />
+  <path d="M77 350c54-21 75-62 115-66 37-3 58 31 94 27 37-4 60-49 104-50 38-1 67 31 91 23" stroke="#F7F1EB" stroke-linecap="round" stroke-width="4" />
+  <path d="M121 167c42 17 58 53 89 56 34 3 55-29 92-26 31 2 48 27 78 24 24-2 42-20 62-29" stroke="#F7F1EB" stroke-linecap="round" stroke-width="3" />
+  <path d="M298 114c24 0 43 19 43 43 0 25-19 44-43 44s-43-19-43-44c0-24 19-43 43-43Z" fill="#E7B18F" />
+  <path d="M288 195c-17 20-30 47-31 80l-6 69c-2 23 10 39 31 41l42 4c25 2 45-16 43-41l-7-68c-3-31-14-61-32-82l-40-3Z" fill="url(#figure)" />
+  <path d="M265 226c-20-26-44-44-73-53-20-6-32 8-24 24 5 11 19 17 32 23 20 9 30 25 37 46l28 75 28-13-28-102Z" fill="#272238" />
+  <path d="M329 223c21-15 39-38 49-64 8-19 25-20 31-4 5 13-1 29-8 43-12 26-28 47-51 63l-31 23-19-28 29-33Z" fill="#272238" />
+  <path d="M278 378c-19 22-38 51-51 84-8 21-1 36 16 35 13-1 21-13 29-27 17-28 33-50 51-69l-45-23Z" fill="#272238" />
+  <path d="M331 382c12 30 31 60 58 84 17 15 33 13 38-2 4-13-4-25-16-37-22-22-36-44-48-69l-32 24Z" fill="#272238" />
+  <path d="M185 197c-14-8-27-12-43-12-13 0-19 11-11 20 8 8 21 9 34 12 12 3 21 8 29 18l11-18c-5-8-11-14-20-20Z" fill="#E7B18F" />
+  <path d="M397 169c8-13 18-22 32-29 12-6 22 2 17 14-4 11-16 18-27 25-10 6-16 14-21 25l-18-11c3-10 8-17 17-24Z" fill="#E7B18F" />
+  <path d="M154 402c-25-10-44-7-60 9-9 9-6 21 7 23 15 2 28-7 42-13 10-4 20-4 32-1l-21-18Z" fill="#E7B18F" />
+  <path d="M416 425c24 1 43 10 55 29 7 11 1 22-12 20-14-2-25-14-37-23-9-7-19-10-31-10l25-16Z" fill="#E7B18F" />
+  <circle cx="450" cy="105" r="8" fill="#F7F1EB" />
+  <circle cx="103" cy="294" r="6" fill="#F7F1EB" />
+  <circle cx="438" cy="365" r="5" fill="#F7F1EB" />
+</svg>

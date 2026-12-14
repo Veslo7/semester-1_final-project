@@ -17,7 +17,12 @@ export default defineConfig([
   { files: ['**/*.ts'], extends: [tseslint.configs.recommended] },
   { files: ['src/**/*.ts'], languageOptions: { globals: globals.browser } },
   {
-    files: ['server/**/*.{js,mjs,cjs,ts}', 'tests/**/*.ts', '*.config.{js,mjs,ts}'],
+    files: [
+      'server/**/*.{js,mjs,cjs,ts}',
+      'tests/**/*.{js,mjs,cjs,ts}',
+      'scripts/**/*.{js,mjs,cjs,ts}',
+      '*.config.{js,mjs,ts}',
+    ],
     languageOptions: { globals: globals.node },
   },
 ])

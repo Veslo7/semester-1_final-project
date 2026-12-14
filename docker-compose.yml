@@ -1,0 +1,21 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dance-space:local
+    ports:
+      - '127.0.0.1:${APP_PORT:-3000}:3000'
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATA_DIR: /data
+    volumes:
+      - dance-space-data:/data
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 10s
+
+volumes:
+  dance-space-data:

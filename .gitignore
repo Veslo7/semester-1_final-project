@@ -15,3 +15,4 @@ coverage/
 .eslintcache
 .stylelintcache
 *.tsbuildinfo
+*.zip

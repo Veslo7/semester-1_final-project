@@ -5,13 +5,9 @@ export interface StorageLike {
   removeItem(key: string): void
 }
 
-export type StorageReadResult<T> =
-  | { ok: true; value: T | null }
-  | { ok: false; error: string }
+export type StorageReadResult<T> = { ok: true; value: T | null } | { ok: false; error: string }
 
-export type StorageResolveResult =
-  | { ok: true; value: StorageLike }
-  | { ok: false; error: string }
+export type StorageResolveResult = { ok: true; value: StorageLike } | { ok: false; error: string }
 
 export type StorageWriteResult = { ok: true } | { ok: false; error: string }
 

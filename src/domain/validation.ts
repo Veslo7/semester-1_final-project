@@ -5,9 +5,7 @@ export interface FieldError {
   message: string
 }
 
-export type ValidationResult<T> =
-  | { ok: true; value: T }
-  | { ok: false; errors: FieldError[] }
+export type ValidationResult<T> = { ok: true; value: T } | { ok: false; errors: FieldError[] }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const ALLOWED_BOOKING_FIELDS = new Set(['itemId', 'name', 'email', 'quantity', 'comment'])

@@ -36,10 +36,7 @@ describe('calculateRemaining', () => {
   })
 
   it('вычитает все активные бронирования выбранного занятия', () => {
-    const bookings = [
-      makeBooking('booking-1', 'item-a', 2),
-      makeBooking('booking-2', 'item-a', 1),
-    ]
+    const bookings = [makeBooking('booking-1', 'item-a', 2), makeBooking('booking-2', 'item-a', 1)]
 
     expect(calculateRemaining(itemA, bookings)).toBe(2)
   })

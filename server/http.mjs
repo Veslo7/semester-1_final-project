@@ -195,9 +195,14 @@ async function handleApiRequest(request, response, dataStore, pathname) {
 
 async function serveStatic(request, response, staticDirectory, pathname) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
-    sendJson(response, 405, {
-      error: { code: 'METHOD_NOT_ALLOWED', message: 'Поддерживаются только GET и HEAD.' },
-    }, { allow: 'GET, HEAD' })
+    sendJson(
+      response,
+      405,
+      {
+        error: { code: 'METHOD_NOT_ALLOWED', message: 'Поддерживаются только GET и HEAD.' },
+      },
+      { allow: 'GET, HEAD' },
+    )
     return
   }
 
@@ -248,9 +253,7 @@ async function serveStatic(request, response, staticDirectory, pathname) {
     'content-type': contentType,
     'content-length': fileInfo.size,
     'cache-control':
-      path.basename(filePath) === 'index.html'
-        ? 'no-cache'
-        : 'public, max-age=31536000, immutable',
+      path.basename(filePath) === 'index.html' ? 'no-cache' : 'public, max-age=31536000, immutable',
   })
 
   if (request.method === 'HEAD') {

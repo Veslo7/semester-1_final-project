@@ -143,7 +143,11 @@ export class AppController {
 
     this.bookingForm = requireElement(documentRef, 'booking-form', HTMLFormElement)
     this.bookingItemId = requireElement(documentRef, 'booking-item-id', HTMLInputElement)
-    this.bookingSelectedItem = requireElement(documentRef, 'booking-selected-item', HTMLParagraphElement)
+    this.bookingSelectedItem = requireElement(
+      documentRef,
+      'booking-selected-item',
+      HTMLParagraphElement,
+    )
     this.bookingSubmitButton = requireElement(documentRef, 'booking-submit', HTMLButtonElement)
     this.bookingClearButton = requireElement(documentRef, 'booking-clear', HTMLButtonElement)
     this.bookingFormFeedback = requireElement(documentRef, 'booking-form-feedback', HTMLDivElement)
@@ -163,7 +167,11 @@ export class AppController {
     this.bookingList = requireElement(documentRef, 'booking-list', HTMLDivElement)
     this.bookingsFeedback = requireElement(documentRef, 'bookings-feedback', HTMLDivElement)
     this.bookingsError = requireElement(documentRef, 'bookings-error', HTMLDivElement)
-    this.bookingsErrorText = requireElement(documentRef, 'bookings-error-text', HTMLParagraphElement)
+    this.bookingsErrorText = requireElement(
+      documentRef,
+      'bookings-error-text',
+      HTMLParagraphElement,
+    )
     this.retryBookingsButton = requireElement(documentRef, 'retry-bookings', HTMLButtonElement)
     this.refreshDataButton = requireElement(documentRef, 'refresh-data', HTMLButtonElement)
 
@@ -307,7 +315,10 @@ export class AppController {
 
       const refreshed = await this.refreshAllData(true)
       if (refreshed) {
-        this.showBookingFeedback('Заявка сохранена! Количество мест и список бронирований обновлены.', 'success')
+        this.showBookingFeedback(
+          'Заявка сохранена! Количество мест и список бронирований обновлены.',
+          'success',
+        )
       } else {
         this.showBookingFeedback(
           'Заявка уже сохранена, но обновить данные не удалось. Не отправляй её повторно — нажми «Обновить данные».',
@@ -317,7 +328,10 @@ export class AppController {
     } catch (error) {
       if (error instanceof ApiClientError && error.code === 'CAPACITY_EXCEEDED') {
         this.showFieldError('quantity', error.message)
-        this.showBookingFeedback('Свободных мест меньше, чем указано в заявке. Измени количество или выбери другое занятие.', 'error')
+        this.showBookingFeedback(
+          'Свободных мест меньше, чем указано в заявке. Измени количество или выбери другое занятие.',
+          'error',
+        )
       } else if (error instanceof ApiClientError && error.status === 0) {
         this.showBookingFeedback(
           'Не удалось определить, сохранил ли сервер заявку. Сначала обнови список заявок и только после проверки решай, нужно ли повторять отправку.',
@@ -465,7 +479,10 @@ export class AppController {
         ...(!itemsLoaded ? ['каталог'] : []),
         ...(!bookingsLoaded ? ['список заявок'] : []),
       ]
-      this.showBookingsFeedback(`Не удалось полностью обновить данные: ${failedParts.join(' и ')}. Повтори попытку.`, 'warning')
+      this.showBookingsFeedback(
+        `Не удалось полностью обновить данные: ${failedParts.join(' и ')}. Повтори попытку.`,
+        'warning',
+      )
     }
 
     return itemsLoaded && bookingsLoaded
@@ -582,7 +599,12 @@ export class AppController {
       createTextElement(this.documentRef, 'dt', '', 'Темп занятия'),
       createTextElement(this.documentRef, 'dd', '', selectedItem.feature),
       createTextElement(this.documentRef, 'dt', '', 'Свободные места'),
-      createTextElement(this.documentRef, 'dd', '', `${selectedItem.remaining} из ${selectedItem.capacity}`),
+      createTextElement(
+        this.documentRef,
+        'dd',
+        '',
+        `${selectedItem.remaining} из ${selectedItem.capacity}`,
+      ),
     )
 
     const note = createTextElement(
@@ -619,7 +641,8 @@ export class AppController {
     }
 
     if (!selectedItem) {
-      this.bookingSelectedItem.textContent = 'Занятие больше недоступно. Выбери другое; остальные поля формы можно сохранить.'
+      this.bookingSelectedItem.textContent =
+        'Занятие больше недоступно. Выбери другое; остальные поля формы можно сохранить.'
       this.bookingSelectedItem.classList.add('booking-selected__value--warning')
       return
     }
@@ -720,7 +743,10 @@ export class AppController {
       cancelButton.type = 'button'
       cancelButton.disabled = this.cancellingBookingIds.has(booking.id)
       cancelButton.dataset.testid = 'cancel-booking'
-      cancelButton.setAttribute('aria-label', `Отменить заявку на занятие «${item?.title ?? booking.itemId}»`)
+      cancelButton.setAttribute(
+        'aria-label',
+        `Отменить заявку на занятие «${item?.title ?? booking.itemId}»`,
+      )
       cancelButton.addEventListener('click', () => {
         void this.cancelBookingById(booking.id)
       })
@@ -748,7 +774,10 @@ export class AppController {
 
       const refreshed = await this.refreshAllData(true)
       if (refreshed) {
-        this.showBookingsFeedback('Заявка отменена. Освободившиеся места снова доступны в каталоге.', 'success')
+        this.showBookingsFeedback(
+          'Заявка отменена. Освободившиеся места снова доступны в каталоге.',
+          'success',
+        )
       } else {
         this.showBookingsFeedback(
           'Заявка уже отменена, но обновить данные не удалось. Нажми «Обновить данные»; повторно отменять её не нужно.',
@@ -766,7 +795,10 @@ export class AppController {
         )
       } else {
         this.showBookingsFeedback(
-          getErrorMessage(error, 'Не удалось отменить заявку. Проверь соединение и попробуй ещё раз.'),
+          getErrorMessage(
+            error,
+            'Не удалось отменить заявку. Проверь соединение и попробуй ещё раз.',
+          ),
           'error',
         )
       }

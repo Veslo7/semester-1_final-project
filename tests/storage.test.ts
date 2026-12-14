@@ -96,9 +96,15 @@ describe('booking draft storage (localStorage)', () => {
 
   it('не скрывает ошибки чтения и записи недоступного хранилища', () => {
     const storage: StorageLike = {
-      getItem: () => { throw new Error('denied') },
-      setItem: () => { throw new Error('quota') },
-      removeItem: () => { throw new Error('denied') },
+      getItem: () => {
+        throw new Error('denied')
+      },
+      setItem: () => {
+        throw new Error('quota')
+      },
+      removeItem: () => {
+        throw new Error('denied')
+      },
     }
 
     expect(loadBookingDraft(storage)).toMatchObject({ ok: false })
@@ -132,20 +138,30 @@ describe('catalog filters storage (sessionStorage)', () => {
 
   it('отклоняет неизвестную категорию и неподдерживаемую версию', () => {
     const storage = new MemoryStorage()
-    storage.seed(CATALOG_FILTERS_STORAGE_KEY, JSON.stringify({ version: 1, search: '', category: 'unknown' }))
+    storage.seed(
+      CATALOG_FILTERS_STORAGE_KEY,
+      JSON.stringify({ version: 1, search: '', category: 'unknown' }),
+    )
     expect(loadCatalogFilters(storage)).toMatchObject({ ok: false })
 
-    storage.seed(CATALOG_FILTERS_STORAGE_KEY, JSON.stringify({ version: 99, search: '', category: 'all' }))
+    storage.seed(
+      CATALOG_FILTERS_STORAGE_KEY,
+      JSON.stringify({ version: 99, search: '', category: 'all' }),
+    )
     expect(loadCatalogFilters(storage)).toMatchObject({ ok: false })
   })
 
   it('возвращает понятную ошибку, если запись запрещена', () => {
     const storage: StorageLike = {
       getItem: () => null,
-      setItem: () => { throw new Error('quota') },
+      setItem: () => {
+        throw new Error('quota')
+      },
       removeItem: () => undefined,
     }
 
-    expect(saveCatalogFilters({ search: '', category: 'all' }, storage)).toMatchObject({ ok: false })
+    expect(saveCatalogFilters({ search: '', category: 'all' }, storage)).toMatchObject({
+      ok: false,
+    })
   })
 })

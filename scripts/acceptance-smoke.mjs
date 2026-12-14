@@ -245,7 +245,9 @@ try {
   await verifySeedAndApiContract(activeServer.baseUrl)
   activeServer = await verifyCapacityAndPersistence(activeServer, dataDirectory)
   await verifyStorageFailures(temporaryRoot)
-  console.log('PASS: S01, S06, S10 и S12; S13 API comment round-trip — HTTP API, лимиты, повторная отмена, перезапуск, ошибки JSON-хранилища.')
+  console.log(
+    'PASS: S01, S06, S10 и S12; S13 API comment round-trip — HTTP API, лимиты, повторная отмена, перезапуск, ошибки JSON-хранилища.',
+  )
 } finally {
   if (activeServer) await stopServer(activeServer.server)
   await rm(temporaryRoot, { recursive: true, force: true })

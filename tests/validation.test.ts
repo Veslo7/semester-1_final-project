@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  validateBookingFormData,
-  validateCreateBookingInput,
-} from '../src/domain/validation'
+import { validateBookingFormData, validateCreateBookingInput } from '../src/domain/validation'
 
 const validInput = {
   itemId: 'item-a',
@@ -114,16 +111,19 @@ describe('validateBookingFormData', () => {
     }
   })
 
-  it.each(['1', '5', ' 2 '])('принимает разрешённое строковое значение количества "%s"', (quantity) => {
-    const formData = new FormData()
-    formData.set('itemId', 'item-a')
-    formData.set('name', 'Анна Смирнова')
-    formData.set('email', 'anna@example.com')
-    formData.set('quantity', quantity)
+  it.each(['1', '5', ' 2 '])(
+    'принимает разрешённое строковое значение количества "%s"',
+    (quantity) => {
+      const formData = new FormData()
+      formData.set('itemId', 'item-a')
+      formData.set('name', 'Анна Смирнова')
+      formData.set('email', 'anna@example.com')
+      formData.set('quantity', quantity)
 
-    expect(validateBookingFormData(formData)).toMatchObject({
-      ok: true,
-      value: { quantity: Number(quantity.trim()) },
-    })
-  })
+      expect(validateBookingFormData(formData)).toMatchObject({
+        ok: true,
+        value: { quantity: Number(quantity.trim()) },
+      })
+    },
+  )
 })

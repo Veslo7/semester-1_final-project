@@ -48,9 +48,7 @@ function toStoredDraft(draft: BookingDraft): Record<string, unknown> {
   return { version: 1, ...draft }
 }
 
-export function loadBookingDraft(
-  providedStorage?: StorageLike,
-): StorageReadResult<BookingDraft> {
+export function loadBookingDraft(providedStorage?: StorageLike): StorageReadResult<BookingDraft> {
   const storageResult = resolveStorage(providedStorage, 'localStorage')
   if (!storageResult.ok) {
     return storageResult
@@ -88,10 +86,18 @@ export function saveBookingDraft(
   }
 
   if (!isBookingDraft({ version: 1, ...draft })) {
-    return { ok: false, error: 'Черновик не сохранён: значения формы имеют неподдерживаемый формат.' }
+    return {
+      ok: false,
+      error: 'Черновик не сохранён: значения формы имеют неподдерживаемый формат.',
+    }
   }
 
-  return writeJson(storageResult.value, BOOKING_DRAFT_STORAGE_KEY, toStoredDraft(draft), 'черновик формы')
+  return writeJson(
+    storageResult.value,
+    BOOKING_DRAFT_STORAGE_KEY,
+    toStoredDraft(draft),
+    'черновик формы',
+  )
 }
 
 export function clearBookingDraft(providedStorage?: StorageLike): StorageWriteResult {

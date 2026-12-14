@@ -71,11 +71,7 @@ async function waitForResponse(url) {
 
 async function verifyRunningApplication(baseUrl) {
   const pageResponse = await waitForResponse(`${baseUrl}/`)
-  assert.match(
-    await pageResponse.text(),
-    /<html/i,
-    'Сервер должен отдавать собранный index.html.',
-  )
+  assert.match(await pageResponse.text(), /<html/i, 'Сервер должен отдавать собранный index.html.')
 
   const illustrationResponse = await waitForResponse(`${baseUrl}/dance-illustration.svg`)
   assert.match(
@@ -146,6 +142,10 @@ try {
     // Always remove the temporary Compose project and its test-only volume.
     runCompose(['down', '--volumes', '--remove-orphans'], composeEnvironment)
   } catch (cleanupError) {
-    if (!mainOperationFailed) throw cleanupError
+    console.error('Не удалось очистить тестовый Docker Compose-проект:', cleanupError)
+
+    if (!mainOperationFailed) {
+      process.exitCode = 1
+    }
   }
 }

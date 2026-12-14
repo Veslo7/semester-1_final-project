@@ -13,7 +13,7 @@
     "build": "npm run typecheck && node node_modules/vite/bin/vite.js build",
     "preview": "node node_modules/vite/bin/vite.js preview",
     "lint:js": "node node_modules/eslint/bin/eslint.js . --max-warnings=0",
-    "lint:css": "node node_modules/stylelint/bin/stylelint.mjs \"**/*.css\" --max-warnings=0",
+    "lint:css": "node node_modules/stylelint/bin/stylelint.mjs \"src/**/*.css\" --max-warnings=0",
     "lint": "npm run lint:js && npm run lint:css",
     "format:check": "node node_modules/prettier/bin/prettier.cjs --check \"**/*.{js,mjs,cjs,ts,css,html,json,yml,yaml}\"",
     "test": "node node_modules/vitest/vitest.mjs run",

@@ -89,73 +89,67 @@ describe('HTTP API: каталог и бронирования', () => {
     expect(await itemResponse.json()).toMatchObject({ id: 'item-a', remaining: 5 })
   })
 
-  it(
-    'проходит контрольную последовательность S06 и сохраняет данные после перезапуска',
-    async () => {
-      const first = await createBooking('item-a', 4)
-      const bookingA1 = await first.json()
-      expect(first.status).toBe(201)
+  it('проходит контрольную последовательность S06 и сохраняет данные после перезапуска', async () => {
+    const first = await createBooking('item-a', 4)
+    const bookingA1 = await first.json()
+    expect(first.status).toBe(201)
 
-      const second = await createBooking('item-a', 1)
-      const bookingA2 = await second.json()
-      expect(second.status).toBe(201)
+    const second = await createBooking('item-a', 1)
+    const bookingA2 = await second.json()
+    expect(second.status).toBe(201)
 
-      const overflow = await createBooking('item-a', 1)
-      expect(overflow.status).toBe(409)
-      expect(await overflow.json()).toMatchObject({
-        error: { code: 'CAPACITY_EXCEEDED' },
-      })
+    const overflow = await createBooking('item-a', 1)
+    expect(overflow.status).toBe(409)
+    expect(await overflow.json()).toMatchObject({
+      error: { code: 'CAPACITY_EXCEEDED' },
+    })
 
-      const bookingB = await createBooking('item-b', 3)
-      expect(bookingB.status).toBe(201)
+    const bookingB = await createBooking('item-b', 3)
+    expect(bookingB.status).toBe(201)
 
-      const cancelUrl = `${baseUrl}/api/bookings/${bookingA1.id}`
-      const cancelled = await fetch(cancelUrl, {
-        method: 'PATCH',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ status: 'cancelled' }),
-      })
-      expect(cancelled.status).toBe(200)
-      expect(await cancelled.json()).toMatchObject({ id: bookingA1.id, status: 'cancelled' })
+    const cancelUrl = `${baseUrl}/api/bookings/${bookingA1.id}`
+    const cancelled = await fetch(cancelUrl, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ status: 'cancelled' }),
+    })
+    expect(cancelled.status).toBe(200)
+    expect(await cancelled.json()).toMatchObject({ id: bookingA1.id, status: 'cancelled' })
 
-      const cancelAgain = await fetch(cancelUrl, {
-        method: 'PATCH',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ status: 'cancelled' }),
-      })
-      expect(cancelAgain.status).toBe(200)
-      expect(await cancelAgain.json()).toMatchObject({ id: bookingA1.id, status: 'cancelled' })
+    const cancelAgain = await fetch(cancelUrl, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ status: 'cancelled' }),
+    })
+    expect(cancelAgain.status).toBe(200)
+    expect(await cancelAgain.json()).toMatchObject({ id: bookingA1.id, status: 'cancelled' })
 
-      const third = await createBooking('item-a', 2)
-      expect(third.status).toBe(201)
+    const third = await createBooking('item-a', 2)
+    expect(third.status).toBe(201)
 
-      const itemsResponse = await fetch(`${baseUrl}/api/items`)
-      const items = await itemsResponse.json()
-      expect(items.find((item) => item.id === 'item-a').remaining).toBe(2)
-      expect(items.find((item) => item.id === 'item-b').remaining).toBe(5)
+    const itemsResponse = await fetch(`${baseUrl}/api/items`)
+    const items = await itemsResponse.json()
+    expect(items.find((item) => item.id === 'item-a').remaining).toBe(2)
+    expect(items.find((item) => item.id === 'item-b').remaining).toBe(5)
 
-      const savedBookings = await (await fetch(`${baseUrl}/api/bookings`)).json()
-      expect(savedBookings).toHaveLength(4)
-      expect(savedBookings.filter((booking) => booking.status === 'active')).toHaveLength(3)
-      expect(savedBookings.filter((booking) => booking.status === 'cancelled')).toHaveLength(1)
-      expect(savedBookings.some((booking) => booking.id === bookingA2.id)).toBe(true)
+    const savedBookings = await (await fetch(`${baseUrl}/api/bookings`)).json()
+    expect(savedBookings).toHaveLength(4)
+    expect(savedBookings.filter((booking) => booking.status === 'active')).toHaveLength(3)
+    expect(savedBookings.filter((booking) => booking.status === 'cancelled')).toHaveLength(1)
+    expect(savedBookings.some((booking) => booking.id === bookingA2.id)).toBe(true)
 
-      await stopTestServer()
-      await startTestServer()
+    await stopTestServer()
+    await startTestServer()
 
-      const persistedItems = await (await fetch(`${baseUrl}/api/items`)).json()
-      const persistedBookings = await (await fetch(`${baseUrl}/api/bookings`)).json()
-      expect(persistedItems.find((item) => item.id === 'item-a').remaining).toBe(2)
-      expect(persistedItems.find((item) => item.id === 'item-b').remaining).toBe(5)
-      expect(persistedBookings).toHaveLength(4)
-    },
-  )
+    const persistedItems = await (await fetch(`${baseUrl}/api/items`)).json()
+    const persistedBookings = await (await fetch(`${baseUrl}/api/bookings`)).json()
+    expect(persistedItems.find((item) => item.id === 'item-a').remaining).toBe(2)
+    expect(persistedItems.find((item) => item.id === 'item-b').remaining).toBe(5)
+    expect(persistedBookings).toHaveLength(4)
+  })
 
   it('последовательно обрабатывает конкурирующие POST и не допускает переполнения', async () => {
-    const responses = await Promise.all([
-      createBooking('item-a', 4),
-      createBooking('item-a', 4),
-    ])
+    const responses = await Promise.all([createBooking('item-a', 4), createBooking('item-a', 4)])
 
     expect(responses.map((response) => response.status).sort()).toEqual([201, 409])
     const bookings = await (await fetch(`${baseUrl}/api/bookings`)).json()

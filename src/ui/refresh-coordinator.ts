@@ -19,8 +19,7 @@ export class RefreshCoordinator {
       ? previousRefresh.catch(() => false).then(refresh)
       : refresh()
 
-    let trackedRefresh: Promise<boolean>
-    trackedRefresh = nextRefresh.finally(() => {
+    const trackedRefresh = nextRefresh.finally(() => {
       if (this.currentRefresh === trackedRefresh) {
         this.currentRefresh = null
       }

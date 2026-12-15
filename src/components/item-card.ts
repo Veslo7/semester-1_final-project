@@ -196,7 +196,7 @@ export class DanceItemCard extends HTMLElement {
     }
 
     this.dispatchEvent(
-      new CustomEvent<{ itemId: string }>('item-select', {
+      new CustomEvent<{ itemId: string }>('defense-select', {
         bubbles: true,
         composed: true,
         detail: { itemId: this.currentItem.id },

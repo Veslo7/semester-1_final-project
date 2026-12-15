@@ -88,7 +88,7 @@ async function verifySeedAndApiContract(baseUrl) {
   assert.equal(response.status, 400)
   assert.equal((await response.json()).error.code, 'INVALID_JSON')
 
-  for (const quantity of ['2', 0, 2.5, 6]) {
+  for (const quantity of ['2', 0, 2.5, 4, 6]) {
     response = await postBooking(baseUrl, bookingInput('item-a', quantity))
     assert.equal(response.status, 400)
     assert.equal((await response.json()).error.code, 'VALIDATION_ERROR')
@@ -121,13 +121,13 @@ async function verifySeedAndApiContract(baseUrl) {
 async function verifyCapacityAndPersistence(context, dataDirectory) {
   const { baseUrl, server } = context
 
-  const firstResponse = await postBooking(baseUrl, bookingInput('item-a', 4))
+  const firstResponse = await postBooking(baseUrl, bookingInput('item-a', 3))
   assert.equal(firstResponse.status, 201)
   const firstBooking = await firstResponse.json()
   let item = await (await fetch(`${baseUrl}/api/items/item-a`)).json()
-  assert.equal(item.remaining, 1)
+  assert.equal(item.remaining, 2)
 
-  const secondResponse = await postBooking(baseUrl, bookingInput('item-a', 1))
+  const secondResponse = await postBooking(baseUrl, bookingInput('item-a', 2))
   assert.equal(secondResponse.status, 201)
   const secondBooking = await secondResponse.json()
   item = await (await fetch(`${baseUrl}/api/items/item-a`)).json()
@@ -156,7 +156,7 @@ async function verifyCapacityAndPersistence(context, dataDirectory) {
   assert.equal(cancelledResponse.status, 200)
   assert.equal((await cancelledResponse.json()).status, 'cancelled')
   item = await (await fetch(`${baseUrl}/api/items/item-a`)).json()
-  assert.equal(item.remaining, 4)
+  assert.equal(item.remaining, 3)
 
   const repeatedCancellation = await fetch(cancelUrl, {
     method: 'PATCH',
@@ -166,9 +166,9 @@ async function verifyCapacityAndPersistence(context, dataDirectory) {
   assert.equal(repeatedCancellation.status, 200)
   assert.equal((await repeatedCancellation.json()).status, 'cancelled')
   item = await (await fetch(`${baseUrl}/api/items/item-a`)).json()
-  assert.equal(item.remaining, 4)
+  assert.equal(item.remaining, 3)
 
-  const thirdResponse = await postBooking(baseUrl, bookingInput('item-a', 2))
+  const thirdResponse = await postBooking(baseUrl, bookingInput('item-a', 1))
   assert.equal(thirdResponse.status, 201)
   const thirdBooking = await thirdResponse.json()
 

@@ -8,6 +8,7 @@ import {
   ITEM_CATEGORY_LABELS,
   ITEM_CATEGORIES,
   type Booking,
+  type BookingStatus,
   type Item,
   type ItemCategory,
 } from '../models/types'
@@ -17,6 +18,10 @@ const CATEGORY_ALL = 'all'
 type CategoryFilter = ItemCategory | typeof CATEGORY_ALL
 type FeedbackKind = 'info' | 'success' | 'warning' | 'error'
 type FormControl = HTMLInputElement | HTMLTextAreaElement
+
+function getBookingStatusLabel(status: BookingStatus): string {
+  return status === 'active' ? 'Действует' : 'Отменена'
+}
 
 function requireElement<T extends HTMLElement>(
   documentRef: Document,
@@ -100,6 +105,7 @@ export class AppController {
   private readonly bookingSubmitButton: HTMLButtonElement
   private readonly bookingClearButton: HTMLButtonElement
   private readonly bookingFormFeedback: HTMLDivElement
+  private readonly commentCount: HTMLSpanElement
   private readonly bookingFields: Record<string, FormControl>
   private readonly bookingFieldErrors: Record<string, HTMLParagraphElement>
 
@@ -151,6 +157,7 @@ export class AppController {
     this.bookingSubmitButton = requireElement(documentRef, 'booking-submit', HTMLButtonElement)
     this.bookingClearButton = requireElement(documentRef, 'booking-clear', HTMLButtonElement)
     this.bookingFormFeedback = requireElement(documentRef, 'booking-form-feedback', HTMLDivElement)
+    this.commentCount = requireElement(documentRef, 'comment-count', HTMLSpanElement)
     this.bookingFields = {
       name: requireElement(documentRef, 'booking-name', HTMLInputElement),
       email: requireElement(documentRef, 'booking-email', HTMLInputElement),
@@ -177,7 +184,7 @@ export class AppController {
 
     this.searchInput.addEventListener('input', this.handleSearchInput)
     this.categoryFilter.addEventListener('change', this.handleCategoryChange)
-    this.itemGrid.addEventListener('item-select', this.handleItemSelect)
+    this.itemGrid.addEventListener('defense-select', this.handleItemSelect)
     this.retryButton.addEventListener('click', this.handleManualRefresh)
     this.retryBookingsButton.addEventListener('click', this.handleManualRefresh)
     this.refreshDataButton.addEventListener('click', this.handleManualRefresh)
@@ -189,6 +196,7 @@ export class AppController {
 
   async initialize(): Promise<void> {
     this.restoreBrowserState()
+    this.updateCommentCount()
     this.renderBookingSelection()
     await this.refreshAllData()
   }
@@ -259,7 +267,14 @@ export class AppController {
     this.persistCurrentDraft()
   }
 
+  private updateCommentCount(): void {
+    this.commentCount.textContent = String(this.bookingFields.comment.value.length)
+  }
+
   private readonly handleFormInput = (event: Event): void => {
+    if (event.target === this.bookingFields.comment) {
+      this.updateCommentCount()
+    }
     const target = event.target
     if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) {
       return
@@ -305,6 +320,7 @@ export class AppController {
 
       // POST уже сохранён: очищаем поля до GET и никогда не повторяем создание автоматически.
       this.bookingForm.reset()
+      this.updateCommentCount()
       this.bookingItemId.value = this.selectedItemId ?? ''
       const draftClearResult = clearBookingDraft()
       if (!draftClearResult.ok) {
@@ -353,6 +369,7 @@ export class AppController {
 
   private readonly clearBookingForm = (): void => {
     this.bookingForm.reset()
+    this.updateCommentCount()
     const draftClearResult = clearBookingDraft()
     if (!draftClearResult.ok) {
       this.showStorageFeedback([draftClearResult.error])
@@ -430,7 +447,8 @@ export class AppController {
       this.hasLoaded = true
       itemsLoaded = true
     } else {
-      const message = getErrorMessage(itemsResult.reason, 'Не удалось загрузить каталог.')
+      const reason = getErrorMessage(itemsResult.reason, 'неизвестная ошибка').replace(/\.$/, '')
+      const message = `Не удалось загрузить каталог: ${reason}. Повторите попытку.`
       this.catalogErrorText.textContent = this.hasLoaded
         ? `${message} Отображаются последние успешно загруженные данные.`
         : message
@@ -701,7 +719,7 @@ export class AppController {
       this.documentRef,
       'span',
       `booking-status booking-status--${booking.status}`,
-      booking.status === 'active' ? 'Активна' : 'Отменена',
+      getBookingStatusLabel(booking.status),
     )
     top.append(date, status)
 

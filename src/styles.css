@@ -1345,6 +1345,14 @@ textarea:focus-visible {
   }
 }
 
+@media (width <= 480px) {
+  .booking-form__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+}
+
 @media (width <= 380px) {
   .app-shell {
     width: calc(100% - 1.5rem);

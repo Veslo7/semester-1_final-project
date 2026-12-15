@@ -98,7 +98,7 @@
 
           <div class="catalog-toolbar">
             <div class="catalog-toolbar__search">
-              <label class="field-label" for="item-search">Поиск по названию</label>
+              <label class="field-label" for="item-search">Поиск по названию или описанию</label>
               <div class="search-field">
                 <span class="search-field__icon" aria-hidden="true">⌕</span>
                 <input
@@ -268,7 +268,8 @@
 
               <div class="form-field">
                 <label class="field-label" for="booking-comment"
-                  >Комментарий <span>(необязательно)</span></label
+                  >Комментарий: <span id="comment-count">0</span> / 200
+                  <span>(необязательно)</span></label
                 >
                 <textarea
                   class="form-control form-control--textarea"

@@ -35,6 +35,11 @@ const items: Item[] = [
 ]
 
 describe('filterCatalogItems', () => {
+  it('ищет по описанию с учётом категории', () => {
+    expect(filterCatalogItems(items, '  ВЕДЕНИЯ  ', 'partner')).toEqual([items[1]])
+    expect(filterCatalogItems(items, '  ВЕДЕНИЯ  ', 'solo')).toEqual([])
+  })
+
   it('игнорирует регистр и пробелы по краям поискового запроса', () => {
     expect(filterCatalogItems(items, '  БАЧАТА  ', 'all').map((item) => item.id)).toEqual([
       'item-partner',

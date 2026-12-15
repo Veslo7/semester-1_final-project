@@ -44,11 +44,11 @@ export function validateCreateBookingInput(value) {
     typeof value.quantity !== 'number' ||
     !Number.isInteger(value.quantity) ||
     value.quantity < 1 ||
-    value.quantity > 5
+    value.quantity > 3
   ) {
     errors.push({
       field: 'quantity',
-      message: 'Количество мест должно быть целым числом от 1 до 5.',
+      message: 'Количество мест должно быть целым числом от 1 до 3.',
     })
   }
 

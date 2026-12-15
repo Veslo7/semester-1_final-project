@@ -90,11 +90,11 @@ describe('HTTP API: каталог и бронирования', () => {
   })
 
   it('проходит контрольную последовательность S06 и сохраняет данные после перезапуска', async () => {
-    const first = await createBooking('item-a', 4)
+    const first = await createBooking('item-a', 3)
     const bookingA1 = await first.json()
     expect(first.status).toBe(201)
 
-    const second = await createBooking('item-a', 1)
+    const second = await createBooking('item-a', 2)
     const bookingA2 = await second.json()
     expect(second.status).toBe(201)
 
@@ -124,7 +124,7 @@ describe('HTTP API: каталог и бронирования', () => {
     expect(cancelAgain.status).toBe(200)
     expect(await cancelAgain.json()).toMatchObject({ id: bookingA1.id, status: 'cancelled' })
 
-    const third = await createBooking('item-a', 2)
+    const third = await createBooking('item-a', 1)
     expect(third.status).toBe(201)
 
     const itemsResponse = await fetch(`${baseUrl}/api/items`)
@@ -149,13 +149,13 @@ describe('HTTP API: каталог и бронирования', () => {
   })
 
   it('последовательно обрабатывает конкурирующие POST и не допускает переполнения', async () => {
-    const responses = await Promise.all([createBooking('item-a', 4), createBooking('item-a', 4)])
+    const responses = await Promise.all([createBooking('item-a', 3), createBooking('item-a', 3)])
 
     expect(responses.map((response) => response.status).sort()).toEqual([201, 409])
     const bookings = await (await fetch(`${baseUrl}/api/bookings`)).json()
     const item = await (await fetch(`${baseUrl}/api/items/item-a`)).json()
     expect(bookings).toHaveLength(1)
-    expect(item.remaining).toBe(1)
+    expect(item.remaining).toBe(2)
   })
 
   it('возвращает контрактные ошибки JSON, Content-Type, метода и маршрута', async () => {

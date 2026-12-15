@@ -149,7 +149,7 @@ describe('DanceItemCard Web Component', () => {
     const received: CustomEvent<{ itemId: string }>[] = []
 
     card.item = validItem
-    card.addEventListener('item-select', (event) => {
+    card.addEventListener('defense-select', (event) => {
       received.push(event as CustomEvent<{ itemId: string }>)
     })
 

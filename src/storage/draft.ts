@@ -8,7 +8,7 @@ import {
   type StorageWriteResult,
 } from './storage-utils'
 
-export const BOOKING_DRAFT_STORAGE_KEY = 'dance-space:booking-draft'
+export const BOOKING_DRAFT_STORAGE_KEY = 'dance-space:booking-draft:defense'
 
 /** Значения хранятся строками, чтобы восстановить ровно тот ввод, который сделал пользователь. */
 export interface BookingDraft {
